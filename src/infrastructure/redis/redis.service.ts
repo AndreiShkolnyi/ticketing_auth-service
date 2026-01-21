@@ -1,6 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
-/* eslint-disable @typescript-eslint/no-unsafe-call */
 import {
 	Injectable,
 	Logger,
@@ -10,19 +7,12 @@ import {
 import { ConfigService } from '@nestjs/config'
 import { Redis, RedisOptions } from 'ioredis'
 
-type RedisEvent = 'connect' | 'ready' | 'error' | 'close' | 'reconnecting'
-
 @Injectable()
-export class RedisService implements OnModuleInit, OnModuleDestroy {
+export class RedisService
+	extends Redis
+	implements OnModuleInit, OnModuleDestroy
+{
 	private readonly logger = new Logger(RedisService.name)
-	private readonly client: Redis
-
-	private onClientEvent(
-		event: RedisEvent,
-		listener: (...args: any[]) => void
-	) {
-		this.client.on(event, listener)
-	}
 
 	constructor(private readonly configService: ConfigService) {
 		const options: RedisOptions = {
@@ -34,7 +24,7 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
 			enableOfflineQueue: true
 		}
 
-		this.client = new Redis(options)
+		super(options)
 	}
 
 	onModuleInit() {
@@ -42,26 +32,25 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
 
 		this.logger.log('Connection to redis...')
 
-		this.onClientEvent('connect', () => {
+		this.on('connect', () => {
 			this.logger.log('Connected to redis')
 		})
-
-		this.onClientEvent('ready', () => {
+		this.on('ready', () => {
 			const ms = Date.now() - start
 			this.logger.log(`Connected to redis in ${ms}ms`)
 		})
 
-		this.onClientEvent('error', (err: Error) => {
+		this.on('error', (err: Error) => {
 			this.logger.error('Failed to connect to redis', {
 				error: err.message ?? err
 			})
 		})
 
-		this.onClientEvent('close', () => {
+		this.on('close', () => {
 			this.logger.warn('Redis connection closed')
 		})
 
-		this.onClientEvent('reconnecting', () => {
+		this.on('reconnecting', () => {
 			this.logger.log('Reconnecting to redis...')
 		})
 	}
@@ -70,11 +59,11 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
 		this.logger.log('Disconnecting from redis...')
 
 		try {
-			await this.client.quit()
+			await this.quit()
 			this.logger.log('Disconnected from redis')
 		} catch (err) {
 			this.logger.error('Error disconnecting from redis', {
-				error: err.message ?? err
+				error: (err as Error).message ?? err
 			})
 		}
 	}

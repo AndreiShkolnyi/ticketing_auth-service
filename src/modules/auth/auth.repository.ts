@@ -1,5 +1,9 @@
 import { Injectable } from '@nestjs/common'
-import type { AccountCreateInput } from '@prisma/generated/models'
+import { Account } from '@prisma/generated/client'
+import type {
+	AccountCreateInput,
+	AccountUpdateInput
+} from '@prisma/generated/models'
 
 import { PrismaService } from '@/infrastructure/prisma/prisma.service'
 
@@ -25,6 +29,15 @@ export class AuthRepository {
 	async createAccount(account: AccountCreateInput) {
 		return await this.prismaService.account.create({
 			data: account
+		})
+	}
+
+	async update(id: string, data: AccountUpdateInput): Promise<Account> {
+		return await this.prismaService.account.update({
+			where: {
+				id
+			},
+			data
 		})
 	}
 }

@@ -365,10 +365,10 @@
   resolved "https://registry.yarnpkg.com/@chevrotain/utils/-/utils-10.5.0.tgz#0ee36f65b49b447fbac71b9e5af5c5c6c98ac057"
   integrity sha512-hBzuU5+JjB2cqNZyszkDHZgOSrUUT8V3dhgRl8Q9Gp6dAj/H5+KILGjbhDpc3Iy9qmqlm/akuOI2ut9VUtzJxQ==
 
-"@choncinema/contracts@^1.0.0":
-  version "1.0.0"
-  resolved "https://registry.yarnpkg.com/@choncinema/contracts/-/contracts-1.0.0.tgz#20f9bd5f4fb50a896185b9d5be30cf483bc4fb0a"
-  integrity sha512-iwuQMSVa76H0BQ2TvLo9L8OyOD2zHuEhuZwPNh54ZZ6y+99U5l1lClV8JNXI/95jfqUzOp8VYlLECfgcbTHJjA==
+"@choncinema/contracts@^1.0.2":
+  version "1.0.2"
+  resolved "https://registry.yarnpkg.com/@choncinema/contracts/-/contracts-1.0.2.tgz#abbc234d0a9ca9266baf0ecd83a66cb1d0730a6c"
+  integrity sha512-LZe4euNSQt0KCVkvfjA9TXP9M60LvK10uce6VHdv7XMXAPkkhS9M5aneds2iHl1qzZkUyWWhSevMabIuPaPrTg==
   dependencies:
     "@nestjs/microservices" "^11.1.12"
     rxjs "^7.8.2"

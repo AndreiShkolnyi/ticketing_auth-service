@@ -20,7 +20,7 @@
     "test:e2e": "jest --config ./test/jest-e2e.json"
   },
   "dependencies": {
-    "@choncinema/contracts": "^1.0.0",
+    "@choncinema/contracts": "^1.0.2",
     "@choncinema/core": "^1.0.4",
     "@grpc/grpc-js": "^1.14.3",
     "@grpc/proto-loader": "^0.8.0",
