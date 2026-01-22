@@ -1,3 +1,4 @@
+import { RpcStatus } from '@choncinema/common'
 import { Injectable } from '@nestjs/common'
 import { RpcException } from '@nestjs/microservices'
 import { createHash } from 'node:crypto'
@@ -26,7 +27,7 @@ export class OtpService {
 		const hash = await this.redisService.get(`otp:${type}:${identifier}`)
 		if (!hash) {
 			throw new RpcException({
-				code: 5,
+				code: RpcStatus.NOT_FOUND,
 				message: 'OTP not found'
 			})
 		}
@@ -35,7 +36,7 @@ export class OtpService {
 			.digest('hex')
 		if (incomingHash !== hash) {
 			throw new RpcException({
-				code: 5,
+				code: RpcStatus.NOT_FOUND,
 				message: 'Invalid OTP'
 			})
 		}

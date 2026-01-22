@@ -8,6 +8,8 @@ import { ConfigService } from '@nestjs/config'
 import { PrismaPg } from '@prisma/adapter-pg'
 import { PrismaClient } from 'prisma/generated/client'
 
+import type { AllConfigs } from '@/config'
+
 @Injectable()
 export class PrismaService
 	extends PrismaClient
@@ -15,13 +17,13 @@ export class PrismaService
 {
 	private readonly logger = new Logger(PrismaService.name)
 
-	constructor(private readonly configService: ConfigService) {
+	constructor(private readonly configService: ConfigService<AllConfigs>) {
 		const adapter = new PrismaPg({
-			user: configService.getOrThrow<string>('POSTGRES_USER'),
-			host: configService.getOrThrow<string>('POSTGRES_HOST'),
-			database: configService.getOrThrow<string>('POSTGRES_DB'),
-			password: configService.getOrThrow<string>('POSTGRES_PASSWORD'),
-			port: configService.getOrThrow<number>('POSTGRES_PORT')
+			user: configService.get('database.user', { infer: true }),
+			host: configService.get('database.host', { infer: true }),
+			database: configService.get('database.name', { infer: true }),
+			password: configService.get('database.password', { infer: true }),
+			port: configService.get('database.port', { infer: true })
 		})
 
 		super({ adapter })

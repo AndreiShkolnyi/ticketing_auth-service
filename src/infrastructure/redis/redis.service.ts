@@ -7,6 +7,8 @@ import {
 import { ConfigService } from '@nestjs/config'
 import { Redis, RedisOptions } from 'ioredis'
 
+import type { AllConfigs } from '@/config'
+
 @Injectable()
 export class RedisService
 	extends Redis
@@ -14,12 +16,12 @@ export class RedisService
 {
 	private readonly logger = new Logger(RedisService.name)
 
-	constructor(private readonly configService: ConfigService) {
+	constructor(private readonly configService: ConfigService<AllConfigs>) {
 		const options: RedisOptions = {
-			username: configService.get<string>('REDIS_USERNAME'),
-			host: configService.get<string>('REDIS_HOST'),
-			port: configService.get<number>('REDIS_PORT'),
-			password: configService.get<string>('REDIS_PASSWORD'),
+			username: configService.get('redis.username', { infer: true }),
+			host: configService.get('redis.host', { infer: true }),
+			port: configService.get('redis.port', { infer: true }),
+			password: configService.get('redis.password', { infer: true }),
 			maxRetriesPerRequest: 5,
 			enableOfflineQueue: true
 		}
@@ -63,7 +65,7 @@ export class RedisService
 			this.logger.log('Disconnected from redis')
 		} catch (err) {
 			this.logger.error('Error disconnecting from redis', {
-				error: (err as Error).message ?? err
+				error: (err as Error).message ?? String(err)
 			})
 		}
 	}

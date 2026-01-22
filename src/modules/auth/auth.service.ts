@@ -1,3 +1,4 @@
+import { RpcStatus } from '@choncinema/common'
 import {
 	type SendOtpRequest,
 	type VerifyOtpRequest,
@@ -64,7 +65,7 @@ export class AuthService {
 
 		if (!account) {
 			throw new RpcException({
-				code: 5,
+				code: RpcStatus.NOT_FOUND,
 				message: 'Account not found'
 			})
 		}
