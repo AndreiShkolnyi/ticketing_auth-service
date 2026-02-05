@@ -1,0 +1,18 @@
+services:
+  auth-service:
+    container_name: auth-service
+    image: ticketing/auth-service:dev
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: always
+    env_file:
+      - .env.production.local
+    expose:
+      - '9101'
+    networks:
+      - choncinema
+
+networks:
+  choncinema:
+      external: true

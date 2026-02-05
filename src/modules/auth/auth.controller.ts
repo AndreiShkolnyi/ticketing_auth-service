@@ -1,4 +1,6 @@
 import type {
+	RefreshTokensRequest,
+	RefreshTokensResponse,
 	SendOtpRequest,
 	VerifyOtpRequest,
 	VerifyOtpResponse
@@ -19,5 +21,10 @@ export class AuthController {
 	@GrpcMethod('AuthService', 'SendOtp')
 	async sendOtp(data: SendOtpRequest) {
 		return await this.authService.sendOtp(data)
+	}
+
+	@GrpcMethod('AuthService', 'RefreshTokens')
+	refreshTokens(data: RefreshTokensRequest): RefreshTokensResponse {
+		return this.authService.refreshTokens(data)
 	}
 }

@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common'
 import { Account } from '@prisma/generated/client'
-import type {
+import {
 	AccountCreateInput,
 	AccountUpdateInput
 } from '@prisma/generated/models'
@@ -8,7 +8,7 @@ import type {
 import { PrismaService } from '@/infrastructure/prisma/prisma.service'
 
 @Injectable()
-export class AuthRepository {
+export class UserRepository {
 	constructor(private readonly prismaService: PrismaService) {}
 	async findByPhone(phone: string) {
 		return await this.prismaService.account.findUnique({

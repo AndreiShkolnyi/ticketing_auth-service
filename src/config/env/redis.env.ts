@@ -1,12 +1,12 @@
 import { registerAs } from '@nestjs/config'
 
 import type { RedisConfig } from '../interfaces/redis.interface'
-import { GrpcValidator } from '../validators'
+import { RedisValidator } from '../validators'
 
 import { validateEnv } from '@/shared/utils'
 
 export const redisEnv = registerAs<RedisConfig>('redis', () => {
-	validateEnv(process.env, GrpcValidator)
+	validateEnv(process.env, RedisValidator)
 
 	return {
 		host: process.env.REDIS_HOST,
