@@ -1,7 +1,7 @@
 import type {
 	CreateUserRequest,
 	UsersServiceClient
-} from '@choncinema/contracts/gen/users'
+} from '@choncinema/contracts/gen/ts/users'
 import { Inject, Injectable, OnModuleInit } from '@nestjs/common'
 import type { ClientGrpc } from '@nestjs/microservices'
 

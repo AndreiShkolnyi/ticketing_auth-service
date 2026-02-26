@@ -15,7 +15,6 @@ import { AllConfigs } from '@/config'
 					transport: Transport.GRPC,
 					options: {
 						package: 'users.v1',
-						// eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
 						protoPath: PROTO_PATHS.USERS,
 						url: configService.getOrThrow<string>(
 							'grpc.clients.users',
