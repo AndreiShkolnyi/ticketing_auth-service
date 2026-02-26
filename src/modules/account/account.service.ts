@@ -5,7 +5,7 @@ import {
 	GetAccountRequest,
 	InitEmailChangeRequest,
 	InitPhoneChangeRequest
-} from '@choncinema/contracts/gen/account'
+} from '@choncinema/contracts/gen/ts/account'
 import { Injectable } from '@nestjs/common'
 import { RpcException } from '@nestjs/microservices'
 import { Role } from '@prisma/generated/enums'
