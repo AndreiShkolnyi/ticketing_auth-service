@@ -4,7 +4,7 @@ import type {
 	SendOtpRequest,
 	VerifyOtpRequest,
 	VerifyOtpResponse
-} from '@choncinema/contracts/gen/auth'
+} from '@choncinema/contracts/gen/ts/auth'
 import { Controller } from '@nestjs/common'
 import { GrpcMethod } from '@nestjs/microservices'
 
