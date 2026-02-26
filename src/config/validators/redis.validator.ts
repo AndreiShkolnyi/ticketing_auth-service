@@ -14,4 +14,7 @@ export class RedisValidator {
 	@Min(1)
 	@Max(65535)
 	REDIS_PORT: number
+
+	@IsNumber()
+	REDIS_DB: string
 }

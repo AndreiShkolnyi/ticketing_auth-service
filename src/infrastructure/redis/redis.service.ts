@@ -22,6 +22,7 @@ export class RedisService
 			host: configService.get('redis.host', { infer: true }),
 			port: configService.get('redis.port', { infer: true }),
 			password: configService.get('redis.password', { infer: true }),
+			// db: configService.get('redis.db', { infer: true }),
 			maxRetriesPerRequest: 5,
 			enableOfflineQueue: true
 		}
