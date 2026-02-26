@@ -34,7 +34,6 @@ import { GrpcMetricsInterceptor } from './interceptors/grpc-metrics.interceptor'
 			provide: APP_INTERCEPTOR,
 			useClass: GrpcMetricsInterceptor
 		}
-	],
-	exports: ['PrometheusModule']
+	]
 })
 export class MetricsModule {}
