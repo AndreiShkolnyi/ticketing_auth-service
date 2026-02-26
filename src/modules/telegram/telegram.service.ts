@@ -5,7 +5,7 @@ import type {
 	TelegramConsumeRequest,
 	TelegramConsumeResponse,
 	TelegramVerifyRequest
-} from '@choncinema/contracts/gen/telegram'
+} from '@choncinema/contracts/gen/ts/telegram'
 import { Injectable } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 import { RpcException } from '@nestjs/microservices'

@@ -6,7 +6,7 @@ import type {
 	TelegramInitResponse,
 	TelegramVerifyRequest,
 	TelegramVerifyResponse
-} from '@choncinema/contracts/gen/telegram'
+} from '@choncinema/contracts/gen/ts/telegram'
 import { Controller } from '@nestjs/common'
 import { GrpcMethod } from '@nestjs/microservices'
 
